@@ -1,0 +1,39 @@
+'use strict';
+const one=s=>document.querySelector(s);
+const filters=one('#filters');
+filters.hidden=false;
+filters.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-filter]');if(!button)return;
+ for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+ let count=0;
+ for(const row of document.querySelectorAll('#programGrid li')){
+  row.hidden=button.dataset.filter!=='all'&&!row.dataset.groups.split(' ').includes(button.dataset.filter);
+  if(!row.hidden) count++;
+ }
+ one('#programStatus').textContent=count+' gathering ideas shown.';
+});
+const people=one('#people'),venue=one('#venue'),food=one('#food'),budgetStatus=one('#budget-status');
+const money=(v,d=Number.isInteger(v)?0:2)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:2}).format(v);
+function budget(){
+ const n=people.valueAsNumber,f=food.valueAsNumber,v=Number(venue.value),ok=Number.isFinite(n)&&people.checkValidity()&&Number.isFinite(f)&&food.checkValidity();
+ if(!ok){
+  one('#total').value='—';one('#per').textContent='Enter valid amounts';
+  one('#food-cost').textContent='—';one('#venue-cost').textContent=money(v);
+  for(const id of ['food','venue','supplies'])one('#'+id+'-bar').style.flexGrow='0';
+  budgetStatus.textContent='Use 1–500 attendees and $0–$100 per person.';return;
+ }
+ budgetStatus.textContent='';
+ const refreshmentCents=Math.round(f*100)*n,fee=Math.round(v*100),fixed=15000,total=refreshmentCents+fee+fixed;
+ one('#total').value=money(total/100);one('#per').textContent=money(total/(100*n),2)+' per attendee';
+ one('#food-cost').textContent=money(refreshmentCents/100);one('#venue-cost').textContent=money(v);
+ one('#food-bar').style.flexGrow=String(refreshmentCents);one('#venue-bar').style.flexGrow=String(fee);one('#supplies-bar').style.flexGrow=String(fixed);
+}
+for(const el of [people,venue,food])for(const event of ['input','change'])el.addEventListener(event,budget);
+budget();
+let printOpen=[];
+window.addEventListener('beforeprint',()=>{printOpen=[...document.querySelectorAll('details:not([open])')];for(const d of printOpen)d.open=true;});
+window.addEventListener('afterprint',()=>{for(const d of printOpen)d.open=false;printOpen=[];});
+one('#print').addEventListener('click',()=>window.print());
+function openCredits(){if(location.hash==='#photo-credits')one('#photo-credits').open=true;}
+window.addEventListener('hashchange',openCredits);openCredits();
+for(const link of document.querySelectorAll('a[href="#photo-credits"]'))link.addEventListener('click',()=>{one('#photo-credits').open=true;});
