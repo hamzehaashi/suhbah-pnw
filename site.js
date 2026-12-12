@@ -3,6 +3,9 @@ const one=s=>document.querySelector(s);
 const filters=one('#filters');
 if(filters){
 filters.hidden=false;
+ const programStatus=one('#programStatus');
+ programStatus.hidden=false;
+ programStatus.textContent=document.querySelectorAll('#programGrid li').length+' gathering ideas shown.';
 filters.addEventListener('click',e=>{
  const button=e.target.closest('button[data-filter]');if(!button)return;
  for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
@@ -11,7 +14,7 @@ filters.addEventListener('click',e=>{
   row.hidden=button.dataset.filter!=='all'&&!row.dataset.groups.split(' ').includes(button.dataset.filter);
   if(!row.hidden) count++;
  }
- one('#programStatus').textContent=count+' gathering ideas shown.';
+ programStatus.textContent=count+' gathering ideas shown.';
 });
 }
 const people=one('#people'),venue=one('#venue'),food=one('#food'),budgetStatus=one('#budget-status');
@@ -46,3 +49,22 @@ one('#print')?.addEventListener('click',()=>{
 function openCredits(){if(location.hash==='#photo-credits')one('#photo-credits').open=true;}
 window.addEventListener('hashchange',openCredits);openCredits();
 for(const link of document.querySelectorAll('a[href="#photo-credits"]'))link.addEventListener('click',()=>{one('#photo-credits').open=true;});
+
+const navLinks=[...document.querySelectorAll('nav[aria-label="Main navigation"] .navlinks a')];
+const track=navLinks.map(link=>[link,one(link.hash)]).filter(([,section])=>section).sort((a,b)=>a[1].compareDocumentPosition(b[1])&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+const masthead=one('.masthead');
+if(track.length&&masthead){
+ let scheduled=false;
+ function refreshNav(){
+  scheduled=false;
+  const header=masthead.offsetHeight, root=document.documentElement;
+  root.style.setProperty('--header-height',header+'px');
+  masthead.style.setProperty('--page-progress',String(Math.min(1,window.scrollY/Math.max(1,root.scrollHeight-root.clientHeight))));
+  let current=track[0][0];for(const [link,section] of track)if(section.getBoundingClientRect().top<=header+70)current=link;
+  for(const [link] of track)if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+ }
+ function scheduleNav(){if(!scheduled){scheduled=true;requestAnimationFrame(refreshNav);}}
+ window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',scheduleNav);
+ if('ResizeObserver' in window)new ResizeObserver(scheduleNav).observe(masthead);
+ refreshNav();
+}
