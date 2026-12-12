@@ -65,3 +65,5 @@ main [id],#photo-credits{scroll-margin-top:calc(var(--header-height,105px) + 15p
 @media print{.hero,.mission-photo{background:white!important;color:black}.mission-photo .kicker,.mission-photo .under{color:black}.mission-aside,.path-note{background:white;color:black;border-color:#777}.path-note .kicker,.path-note .under{color:black}.hero-lede,.suhbah-star{color:black}}
 
 .activity-card summary .card-name{color:var(--sound);font-size:1rem;font-weight:700}.activity-card summary:hover .card-name{text-decoration:underline;text-underline-offset:3px}
+
+.hero h1{letter-spacing:-.032em;word-spacing:.066em;line-height:.95}.mission-story h2{letter-spacing:-.035em;word-spacing:.035em}
