@@ -22,6 +22,23 @@
       return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
     } catch { return ""; }
   }
+
+  function instagramPost(value) {
+    const safe = safeLink(value);
+    if (!safe) return "";
+    const url = new URL(safe);
+    if (!["instagram.com","www.instagram.com"].includes(url.hostname) || url.port) return "";
+    const match = url.pathname.match(/^\/(?:[A-Za-z0-9_.]+\/)?(p|reel)\/([A-Za-z0-9_-]{5,40})\/?$/);
+    return match ? "https://www.instagram.com/" + match[1] + "/" + match[2] + "/embed/" : "";
+  }
+  function instagramStories(value) {
+    const safe = safeLink(value);
+    if (!safe) return "";
+    const url = new URL(safe);
+    if (!["instagram.com","www.instagram.com"].includes(url.hostname) || url.port) return "";
+    const match = url.pathname.match(/^\/([A-Za-z0-9_.]{1,30})\/?$/);
+    return match ? "https://www.instagram.com/stories/" + match[1] + "/" : "";
+  }
   const clean = (x, max) => typeof x === "string" ? x.trim().slice(0, max) : "";
   function normalize(data) {
     return (Array.isArray(data.organizations) ? data.organizations : []).slice(0,60).flatMap(org => {
@@ -61,8 +78,34 @@
         const account = element("a","","Organization profile");
         account.href = profile;
         const links = element("div","news-links");
-        links.append(source,document.createTextNode(" · "),account);
+        links.append(source,account);
+        const storyURL = instagramStories(profile);
+        if (storyURL) {
+          const story = element("a","","Stories on Instagram");
+          story.href = storyURL;
+          links.append(story);
+        }
         node.append(time,element("p","",post.summary),links);
+        const embedURL = instagramPost(post.url);
+        if (embedURL) {
+          const details = element("details","news-media");
+          const toggle = element("summary","","Show original photo or video");
+          details.append(toggle);
+          details.addEventListener("toggle",()=>{
+            if (!details.open || details.querySelector("iframe")) return;
+            auto=false;
+            schedule();
+            const frame = element("iframe","news-instagram");
+            frame.title = "Original Instagram post: " + post.title;
+            frame.loading = "lazy";
+            frame.referrerPolicy = "no-referrer";
+            frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+            frame.src = embedURL;
+            const hint = element("p","news-meta","If the media is unavailable here, use Original post above.");
+            details.append(frame,hint);
+          });
+          node.append(details);
+        }
       }
       return node;
     }
