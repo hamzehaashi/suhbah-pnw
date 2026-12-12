@@ -34,3 +34,7 @@ body{font-family:system-ui,-apple-system,sans-serif}h1,h2{font-family:var(--disp
 @media print{.masthead,.footer,.page-intro .lede{display:none!important}.page-intro{padding:0;border:0;background:white}.page-intro h1{font-size:34px}.hero{padding:18px 0;min-height:auto;background:white;color:black}.hero h1{font-size:46px;text-shadow:none}.hero-image,.hero::after,.hero-credit,.status-ribbon{display:none!important}.hero-location{color:black}.planning .tool-panel{border:1px solid #999;break-inside:avoid}.budget-inputs input,.budget-inputs select{display:none!important}.budget-inputs label{display:none!important}}
 
 @media print{#print-inputs[hidden]{display:block!important}}
+
+.hero{grid-template-columns:minmax(0,1fr)}
+.hero-content{min-width:0}
+.hero-location{text-shadow:0 1px 7px #0a1814}
