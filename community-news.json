@@ -1,3 +1,60 @@
 {
-  "organizations": []
+  "organizations": [
+    {
+      "id": "obkislamiccenter",
+      "name": "OBK Islamic Center",
+      "area": "Skyway",
+      "profileUrl": "https://www.instagram.com/obkislamiccenter/",
+      "updates": [
+        {
+          "title": "Anchored Together family night",
+          "summary": "OBK shared a look back at its family night, where parents and children learned together, heard reminders, and shared a meal.",
+          "date": "2026-12-03",
+          "url": "https://www.instagram.com/obkislamiccenter/p/DggN5vxj0XR/"
+        }
+      ]
+    },
+    {
+      "id": "miraathinstitute",
+      "name": "Al Miraath Institute",
+      "area": "Seattle",
+      "profileUrl": "https://www.instagram.com/miraathinstitute/",
+      "updates": [
+        {
+          "title": "Staying consistent in du‘a",
+          "summary": "The institute shared a short reminder about persevering in supplication.",
+          "date": "2026-12-10",
+          "url": "https://www.instagram.com/miraathinstitute/reel/Dgy1MU5vcfB/"
+        }
+      ]
+    },
+    {
+      "id": "mayf_center",
+      "name": "Muslim American Youth Foundation",
+      "area": "Burien",
+      "profileUrl": "https://www.instagram.com/mayf_center/",
+      "updates": [
+        {
+          "title": "Youth basketball playoffs",
+          "summary": "MAYF posted the matchups for its Dec. 6 knockout round and invited the community to cheer on the teams. The games have already taken place.",
+          "date": "2026-12-05",
+          "url": "https://www.instagram.com/mayf_center/p/DgmP9gJMEjz/"
+        }
+      ]
+    },
+    {
+      "id": "masjidabubakr",
+      "name": "Abubakr Islamic Center of WA",
+      "area": "Tukwila",
+      "profileUrl": "https://www.instagram.com/masjidabubakr/",
+      "updates": [
+        {
+          "title": "Qur’an competition in photos",
+          "summary": "A post featured by the masjid looks back at the seventh annual North America Qur’an Competition and recognizes the participants, families, teachers, and judges.",
+          "date": "2026-11-30",
+          "url": "https://www.instagram.com/abueliasmedia_/p/DgXDfjTESr1/"
+        }
+      ]
+    }
+  ]
 }
