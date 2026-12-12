@@ -38,7 +38,11 @@ budget();
 let printOpen=[];
 window.addEventListener('beforeprint',()=>{printOpen=[...document.querySelectorAll('details:not([open])')];for(const d of printOpen)d.open=true;});
 window.addEventListener('afterprint',()=>{for(const d of printOpen)d.open=false;printOpen=[];});
-one('#print')?.addEventListener('click',()=>window.print());
+one('#print')?.addEventListener('click',()=>{
+ document.body.classList.add('printing-estimate');
+ window.print();
+ document.body.classList.remove('printing-estimate');
+});
 function openCredits(){if(location.hash==='#photo-credits')one('#photo-credits').open=true;}
 window.addEventListener('hashchange',openCredits);openCredits();
 for(const link of document.querySelectorAll('a[href="#photo-credits"]'))link.addEventListener('click',()=>{one('#photo-credits').open=true;});
