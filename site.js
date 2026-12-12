@@ -1,6 +1,7 @@
 'use strict';
 const one=s=>document.querySelector(s);
 const filters=one('#filters');
+if(filters){
 filters.hidden=false;
 filters.addEventListener('click',e=>{
  const button=e.target.closest('button[data-filter]');if(!button)return;
@@ -12,7 +13,9 @@ filters.addEventListener('click',e=>{
  }
  one('#programStatus').textContent=count+' gathering ideas shown.';
 });
+}
 const people=one('#people'),venue=one('#venue'),food=one('#food'),budgetStatus=one('#budget-status');
+if(people&&venue&&food&&budgetStatus){
 const money=(v,d=Number.isInteger(v)?0:2)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:2}).format(v);
 function budget(){
  const n=people.valueAsNumber,f=food.valueAsNumber,v=Number(venue.value),ok=Number.isFinite(n)&&people.checkValidity()&&Number.isFinite(f)&&food.checkValidity();
@@ -23,6 +26,7 @@ function budget(){
   budgetStatus.textContent='Use 1–500 attendees and $0–$100 per person.';return;
  }
  budgetStatus.textContent='';
+ if(one('#print-inputs'))one('#print-inputs').textContent=n+' attendees · '+money(f,2)+' refreshments per attendee · '+venue.selectedOptions[0].textContent;
  const refreshmentCents=Math.round(f*100)*n,fee=Math.round(v*100),fixed=15000,total=refreshmentCents+fee+fixed;
  one('#total').value=money(total/100);one('#per').textContent=money(total/(100*n),2)+' per attendee';
  one('#food-cost').textContent=money(refreshmentCents/100);one('#venue-cost').textContent=money(v);
@@ -30,10 +34,11 @@ function budget(){
 }
 for(const el of [people,venue,food])for(const event of ['input','change'])el.addEventListener(event,budget);
 budget();
+}
 let printOpen=[];
 window.addEventListener('beforeprint',()=>{printOpen=[...document.querySelectorAll('details:not([open])')];for(const d of printOpen)d.open=true;});
 window.addEventListener('afterprint',()=>{for(const d of printOpen)d.open=false;printOpen=[];});
-one('#print').addEventListener('click',()=>window.print());
+one('#print')?.addEventListener('click',()=>window.print());
 function openCredits(){if(location.hash==='#photo-credits')one('#photo-credits').open=true;}
 window.addEventListener('hashchange',openCredits);openCredits();
 for(const link of document.querySelectorAll('a[href="#photo-credits"]'))link.addEventListener('click',()=>{one('#photo-credits').open=true;});
